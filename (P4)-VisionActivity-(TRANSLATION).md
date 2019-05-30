@@ -19,7 +19,7 @@ Para poder utilizar os LABEL em Portugues, podemos utilizar outro Serviço Cogni
 ```Java
 String requestURL = https://translation.googleapis.com/language/translate/v2?key= + API_KEY;
 ```
-Para mais informações sobre este ENDpoint: https://cloud.google.com/translate/ ](https://cloud.google.com/translate/ )
+Para mais informações sobre este ENDpoint: [https://cloud.google.com/translate/](https://cloud.google.com/translate/)
 
 Pretendemos enviar um JSON neste formato (conforme documentação)
 Ver mais aqui: [https://cloud.google.com/translate/docs/translating-text](https://cloud.google.com/translate/docs/translating-text)
