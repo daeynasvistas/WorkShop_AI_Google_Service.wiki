@@ -33,7 +33,7 @@ dependencies {
 
 
 ### strings.xml
-```Java
+```xml
     <string name="app_name">WorkShop_IPG</string>
     <string name="mykey">COLOCAR AQUI A CHAVE API (ver Powerpoint)</string>
     <string name="mURLimage">https://vision.googleapis.com/v1/images:annotate?key=</string>
