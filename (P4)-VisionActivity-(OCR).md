@@ -13,8 +13,8 @@ feature.put("type", "TEXT_DETECTION");
 
 mais info aqui: [https://cloud.google.com/vision/docs/features](https://cloud.google.com/vision/docs/features)
 
+Na aplicação de exemplo, no intent da câmara, se o switch estiver TRUE, o seguinte método é executado
 ## Para enviar uma imagem e receber em resposta o texto (OCR)
-
 
 # ocrObjects(String base64Data)
 ```java
