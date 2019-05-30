@@ -8,16 +8,39 @@ Esa app de demonstração dispõe de 3 atividades, MainActivity, VisionActivity 
 Para aceder a essas Atividades, retirar os comentários nos "Intents"
 
 #### MainActivity (1)
-```java
+```Java
+         public void openImageActivity(View view)
+    {
      //   Intent intent = new Intent(MainActivity.this, VisionActivity.class);
      //   startActivity(intent);
         Toast.makeText(MainActivity.this, "Great success! tens isso OK.", Toast.LENGTH_LONG).show();
+    }
+
+    public void openNaturalActivity(View view)
+    {
+      //  Intent intent = new Intent(MainActivity.this, NaturalActivity.class);
+      //  startActivity(intent);
+
+        Toast.makeText(MainActivity.this, "Great success! tens isso OK.", Toast.LENGTH_LONG).show();
+    }
 ```
 
-```java
-        Intent intent = new Intent(MainActivity.this, VisionActivity.class);
+Alterar para:
+```Java
+    public void openImageActivity(View view)
+    {
+       Intent intent = new Intent(MainActivity.this, VisionActivity.class);
         startActivity(intent);
      //   Toast.makeText(MainActivity.this, "Great success! tens isso OK.", Toast.LENGTH_LONG).show();
+    }
+
+    public void openNaturalActivity(View view)
+    {
+        Intent intent = new Intent(MainActivity.this, NaturalActivity.class);
+        startActivity(intent);
+
+      //  Toast.makeText(MainActivity.this, "Great success! tens isso OK.", Toast.LENGTH_LONG).show();
+    }
 ```
 Alterar Aspecto da View, colocando Dentro do StackLayout, duas Entry (Escolher da toolbox, arastar)
 Arastar da toolbox um button para fora da stackLayout
