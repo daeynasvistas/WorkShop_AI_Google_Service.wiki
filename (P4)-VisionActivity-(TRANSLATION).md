@@ -26,18 +26,10 @@ Ver mais aqui: [https://cloud.google.com/translate/docs/translating-text](https:
 
 ```JSON
 {
-  "data": {
-    "translations": [
-      {
-        "translatedText": "Hallo Welt",
-        "detectedSourceLanguage": "en"
-      },
-      {
-        "translatedText": "Mein Name ist Jeff",
-        "detectedSourceLanguage": "en"
-      }
-    ]
-  }
+  'q': 'So let us begin anew--remembering on both sides that civility is not a
+        sign of weakness, and sincerity is always subject to proof. Let us never
+        negotiate out of fear. But let us never fear to negotiate.',
+  'target': 'de',
 }
 ```
 no nosso caso:
