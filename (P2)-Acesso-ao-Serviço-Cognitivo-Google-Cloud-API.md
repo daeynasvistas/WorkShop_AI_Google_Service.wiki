@@ -32,7 +32,7 @@ dependencies {
 ``` 
 
 
-### String.xml
+### strings.xml
 ```Java
     <string name="app_name">WorkShop_IPG</string>
     <string name="mykey">COLOCAR AQUI A CHAVE API (ver Powerpoint)</string>
