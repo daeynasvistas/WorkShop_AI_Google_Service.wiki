@@ -251,4 +251,5 @@ Colocamos as respostas retiradas do JSON
     }
 ```
 
-![Screenshot_20190526-192314](https://user-images.githubusercontent.com/2634610/58634332-efdd7a80-82e2-11e9-9bd3-c39cac241940.png)
+![Screenshot_20190530-140155](https://user-images.githubusercontent.com/2634610/58634624-a17cab80-82e3-11e9-9bf5-e6a17593895c.png | width=100)
+
