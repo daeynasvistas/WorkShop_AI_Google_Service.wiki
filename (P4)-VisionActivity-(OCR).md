@@ -1,7 +1,7 @@
 ### No método anterior, a aplicação indicava o que VIA, este método permite LER o que se encontra na imagem.
 Nada mais simples que alterar o tipo de serviço cognitivo. O método é basicamente o mesmo.
 
-```Java
+```java
 feature.put("type", "LABEL_DETECTION");
 ```
 Para:
@@ -16,6 +16,8 @@ mais info aqui: [https://cloud.google.com/vision/docs/features](https://cloud.go
 ## Para enviar uma imagem e receber em resposta o texto (OCR)
 
 
+# ocrObjects(String base64Data)
+```java
  private void ocrObjects(String base64Data) {
  String requestURL = getResources().getString(R.string.mURLimage) + API_KEY;
         try {
@@ -97,3 +99,4 @@ mais info aqui: [https://cloud.google.com/vision/docs/features](https://cloud.go
             e.printStackTrace();
         }
     }
+```
