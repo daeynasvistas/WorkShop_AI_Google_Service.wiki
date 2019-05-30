@@ -190,16 +190,24 @@ Pode ver mais informações sobre isso aqui: [https://cloud.google.com/vision/do
 ```
 
 ### Utilizar For..Loop para retirar os resultados e colocar os mesmo no TextView. 
+```Java
 .getJSONArray("responses")
 .getJSONArray("labelAnnotations")
-
-
-#### labels.getJSONObject(i).getString("description")
+```
 Obtemos a **descrição**
-#### labels.getJSONObject(i).getString("score")
+```Java
+labels.getJSONObject(i).getString("description")
+```
 Obtemos o **score**
-#### ((TextView) findViewById(R.id.textView)).setText(results);
+```Java
+ labels.getJSONObject(i).getString("score")
+```
 Colocamos as respostas retiradas do JSON
+```Java
+ ((TextView) findViewById(R.id.textView)).setText(results);
+```
+
+### For...Loop completo
 
 ```Java
                                     JSONArray labels = new JSONObject(myReponse)
