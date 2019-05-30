@@ -27,7 +27,7 @@ O aplicativo Android Camera codifica a foto no retorno Intent entregue a onActiv
 E como pretendemos enviar a imagem recebida para o serviço cognitivo da Google, convertemos a mesma numa String em Base64.
 Ainda verificamos se o nosso switch indica que o utilizador pretende utilizar o Serviço de OCR ou não.
 
-Caso OCR seja o pretendido, enviamos a imagem em Base64 para o método "ocrObjects(base64Data);" caso contrário para o método "recognizeObjects(base64Data);"
+Caso OCR seja o pretendido, enviamos a imagem em Base64 para o método **"ocrObjects(base64Data);"** caso contrário para o método **"recognizeObjects(base64Data);"**
 
 ### VisionActivity (3)
 ```Java
