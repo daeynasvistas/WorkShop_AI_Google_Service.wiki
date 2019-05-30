@@ -102,3 +102,124 @@ Embora seja possível codificar manualmente o documento JSON, criá-lo de forma 
 
          String json = postData.toString();
 ```
+Preparar o request POST indicando ".header("content-type", "application/json")" e o textView onde pretendemos a resposta
+
+```Java
+        // Body da Request
+        RequestBody body = RequestBody.create(MediaType.parse("application/json; charset=utf-8"), json);
+        // Juntar tudo
+        Request requestAPI = new Request.Builder()
+                   .header("content-type", "application/json")
+                   .url("https://vision.googleapis.com/v1/images:annotate?key=" + API_KEY)
+                   .post(body)
+                   .build();
+        //onde pretendo colocar o resultado
+        mTextViewResult = findViewById(R.id.textView);
+        // novo HttpClient       
+        OkHttpClient client = new OkHttpClient();
+```
+
+Neste momento já temos o envio preparado. Como boa prática, utilizamos "enqueue" para tratar do envio e callback num novo thread (ver mais sobre utilizar enqueue com okHTTP aqui: [https://www.vogella.com/tutorials/JavaLibrary-OkHttp/article.html](https://www.vogella.com/tutorials/JavaLibrary-OkHttp/article.html))
+
+### newCall
+```Java
+           client.newCall(requestAPI).enqueue(new Callback() {
+                @Override
+                public void onFailure(Call call, IOException e) {
+                    e.printStackTrace();
+                }
+
+ 
+```
+
+### onResponse
+```Java
+               @Override
+                public void onResponse(Call call, Response response) throws IOException {
+                    if (response.isSuccessful()) {
+                        final String myReponse = response.body().string();
+```
+
+### Já dispomos da resposta do serviço cognitivo na variável "myResponse"
+### Como estamos não estamos no main thread, devemos colocar a resposta no textView criando um novo runnable no thread do interface.
+
+```Java
+                        VisionActivity.this.runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                try {
+```
+
+### A resposta do serviço cognitivo da Google vem neste formato:
+Pode ver mais informações sobre isso aqui: [https://cloud.google.com/vision/docs/detecting-labels#vision-label-detection-protocol](https://cloud.google.com/vision/docs/detecting-labels#vision-label-detection-protocol)
+
+```JSON
+{
+  "responses": [
+    {
+      "labelAnnotations": [
+        {
+          "mid": "/m/0bt9lr",
+          "description": "dog",
+          "score": 0.97346616
+        },
+        {
+          "mid": "/m/09686",
+          "description": "vertebrate",
+          "score": 0.85700572
+        },
+        {
+          "mid": "/m/01pm38",
+          "description": "clumber spaniel",
+          "score": 0.84881884
+        },
+        {
+          "mid": "/m/04rky",
+          "description": "mammal",
+          "score": 0.847575
+        },
+        {
+          "mid": "/m/02wbgd",
+          "description": "english cocker spaniel",
+          "score": 0.75829375
+        }
+      ]
+    }
+  ]
+}
+```
+
+
+
+```Java
+                                    JSONArray labels = new JSONObject(myReponse)
+                                            .getJSONArray("responses")
+                                            .getJSONObject(0)
+                                            .getJSONArray("labelAnnotations");
+
+                                    String results = "";
+
+                                    for (int i = 0; i < labels.length(); i++) {
+                                        results = results +
+                                                labels.getJSONObject(i).getString("description") +
+                                                " (" + labels.getJSONObject(i).getString("score") + ") " +
+                                                "\n";
+                                    }
+
+                                    ((TextView) findViewById(R.id.textView)).setText(results);
+                                } catch (Exception e) {
+                                    e.printStackTrace();
+                                }
+                            }
+                        });
+
+                    } // if statment
+                }
+
+            });
+
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+```
