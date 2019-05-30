@@ -56,7 +56,21 @@ features.setExtractDocumentSentiment(true)
  request.setFeatures(features);
 ```
 
-Executar uma tarefa
+## Executar a tarefa
+```java
+naturalLanguageService.documents().annotateText(request).execute()
+```
+## Receber resposta
+```Java
+if (response != null) {
+                        Sentiment sent = response.getDocumentSentiment();
+                        entityList.addAll(response.getEntities());
+                        entityListAdapter.notifyDataSetChanged();
+                        sentiment.setText("Score : " + sent.getScore() + " Magnitude : " + sent.getMagnitude());
+                    }
+```
+
+## Task completa
 ```Java
             new AsyncTask<Object, Void, AnnotateTextResponse>() {
                 @Override
