@@ -20,7 +20,7 @@ Aqui está uma função que invoca a intenção de capturar uma foto.
     }
 ```
 
-Como a simples tarefa de tirar uma foto não é o pretendido pela aplicação, então provavelmente deseja obter a imagem de volta do aplicativo de câmera e fazer algo com ela.
+Como a simples tarefa de tirar uma foto não é o pretendido pela aplicação, queremos obter a imagem de volta do aplicativo de câmera e fazer algo com ela.
 
 O aplicativo Android Camera codifica a foto no retorno Intent entregue a onActivityResult() como um Bitmap , com o nome "data". O código a seguir recupera essa imagem e a exibe num ImageView. (Aparece a substituir o logo IPG)
 
