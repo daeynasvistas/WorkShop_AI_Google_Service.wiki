@@ -141,7 +141,7 @@ Neste momento já temos o envio preparado. Como boa prática, utilizamos "enqueu
 ```
 
 ### Já dispomos da resposta do serviço cognitivo na variável "myResponse"
-### Como estamos não estamos no main thread, devemos colocar a resposta no textView criando um novo runnable no thread do interface.
+Como estamos não estamos no main thread, devemos colocar a resposta no textView criando um novo runnable no thread do interface.
 
 ```Java
                         VisionActivity.this.runOnUiThread(new Runnable() {
@@ -189,7 +189,17 @@ Pode ver mais informações sobre isso aqui: [https://cloud.google.com/vision/do
 }
 ```
 
+### Utilizar For..Loop para retirar os resultados e colocar os mesmo no TextView. 
+.getJSONArray("responses")
+.getJSONArray("labelAnnotations")
 
+
+#### labels.getJSONObject(i).getString("description")
+Obtemos a **descrição**
+#### labels.getJSONObject(i).getString("score")
+Obtemos o **score**
+#### ((TextView) findViewById(R.id.textView)).setText(results);
+Colocamos as respostas retiradas do JSON
 
 ```Java
                                     JSONArray labels = new JSONObject(myReponse)
