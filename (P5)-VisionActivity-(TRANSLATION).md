@@ -59,14 +59,7 @@ public void translateTo(View view) throws JSONException {
         MultipartBody.Builder multipart = new MultipartBody.Builder()
                 .setType(MultipartBody.FORM);
 
-         /*{
-            'source': 'en',
-            'target': 'pt',
-            'q': 'Hello world',
-            'q': 'My name is Daniel',
-          }*/
-
-    //    multipart.addFormDataPart("source","en");
+      //    multipart.addFormDataPart("source","en");  // indicar a origem fica mais barato
         multipart.addFormDataPart("target","pt");
         for(String query:queries) {
             multipart.addFormDataPart("q",query);
@@ -90,17 +83,6 @@ public void translateTo(View view) throws JSONException {
                 VisionActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        // Access the translations array
-                            /*
-                            { "data": { "translations": [
-                                {
-                                    "translatedText": "...."
-                                },
-                                {
-                                    "translatedText": "...."
-                                },
-                                  ...
-                                ] } }*/
                         try {
                             JSONArray translations = new JSONObject(myReponse)
                                     .getJSONObject("data")
