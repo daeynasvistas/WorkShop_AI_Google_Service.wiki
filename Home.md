@@ -1,7 +1,5 @@
 # WorkShop Serviços Cognitivos - Parte prática  (@IPG)
 
-![Image of IPG](https://github.com/daeynasvistas/WorkShop_Xamarin/blob/Vers.01/AppIPG/AppIPG.Android/Resources/drawable/IPG_M.jpg?raw=true)
-
 # Interface
 Esa app de demonstração dispõe de 3 atividades, MainActivity, VisionActivity e NaturalActivity. Cada actividade dispõe de um interface de utilizador. Sendo que a MainActivity dispõe somente dois "button" para aceder as actividades de exemplo.
 
