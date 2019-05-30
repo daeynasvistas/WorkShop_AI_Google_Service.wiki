@@ -1,4 +1,4 @@
-# WorkShop Serviços Cognitivos - Parte prática  (@IPG)
+# WorkShop Serviços Cognitivos - (@IPG)
 
 # Interface
 Esa app de demonstração dispõe de 3 atividades, MainActivity, VisionActivity e NaturalActivity. Cada actividade dispõe de um interface de utilizador. Sendo que a MainActivity dispõe somente dois "button" para aceder as actividades de exemplo.
