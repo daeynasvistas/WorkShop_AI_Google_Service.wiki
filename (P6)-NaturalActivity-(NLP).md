@@ -13,6 +13,12 @@ import com.google.api.services.language.v1.model.Entity;
 import com.google.api.services.language.v1.model.Features;
 import com.google.api.services.language.v1.model.Sentiment;
 ```
+## ENDPoint Serviço cognitivo Google cloud API
+Utilizar import da implementação Google
+```Java
+import com.google.api.services.language.v1.model.Sentiment
+```
+
 ## Basta depois instanciar um "CloudNaturalLanguage" indicando a chave API 
 
 ```Java
