@@ -55,7 +55,12 @@ protected void onCreate(Bundle savedInstanceState) {
 features.setExtractDocumentSentiment(true)
 ```
 
-### Criar a request com documento e freatures pretendidas
+### Texto a enviar para o serviço cognitivo
+```Java
+ String text = docText.getText().toString().trim();
+```
+
+### Criar a request com documento e features pretendidas
 ```Java
  final AnnotateTextRequest request = new AnnotateTextRequest();
  request.setDocument(document);
