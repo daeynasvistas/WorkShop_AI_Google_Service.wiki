@@ -44,12 +44,12 @@ protected void onCreate(Bundle savedInstanceState) {
    features.setExtractDocumentSentiment(true);
 ```
 
-###sendo a seguinte a mais evidente para  este exemplo
+### sendo a seguinte a mais evidente para  este exemplo
 ```Java
 features.setExtractDocumentSentiment(true)
 ```
 
-###Criar a request com documento e freatures pretendidas
+### Criar a request com documento e freatures pretendidas
 ```Java
  final AnnotateTextRequest request = new AnnotateTextRequest();
  request.setDocument(document);
