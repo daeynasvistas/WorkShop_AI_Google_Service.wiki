@@ -48,3 +48,57 @@ Caso OCR seja o pretendido, enviamos a imagem em Base64 para o método **"ocrObj
         }
     }
 ```
+
+# recognizeObjects(String base64Data)
+
+## ENDPoint Serviço cognitivo Google cloud API
+
+```Java
+String requestURL = https://vision.googleapis.com/v1/images:annotate?key= + API_KEY;
+```
+Para mais informações sobre este ENDpoint: [https://cloud.google.com/vision/docs/detecting-labels](https://cloud.google.com/vision/docs/detecting-labels)
+
+Pretendemos enviar um JSON neste formato (conforme documentação)
+```JSON
+{
+  "requests": [
+    {
+      "image": {
+        "content": "/9j/7QBEUGhvdG9zaG9...base64-encoded-image-content...fXNWzvDEeYxxxzj/Coa6Bax//Z"
+      },
+      "features": [
+        {
+          "type": "LABEL_DETECTION"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Embora seja possível codificar manualmente o documento JSON, criá-lo de forma programática é menos propenso a erros. O código a seguir mostra como fazê-lo usando as classes JSONObject e JSONArray:
+
+```Java
+         //"features": [
+            JSONObject feature = new JSONObject();
+            feature.put("type", "LABEL_DETECTION");
+            JSONArray features = new JSONArray();
+            features.put(feature);
+         //"image"
+            JSONObject imageContent = new JSONObject();
+         //"content"
+            imageContent.put("content", base64Data);
+
+         // "requests": [
+            JSONObject request = new JSONObject();
+            request.put("image", imageContent);
+            request.put("features", features);
+            JSONArray requests = new JSONArray();
+            requests.put(request);
+
+         // fábrica de JSON para envio
+            JSONObject postData = new JSONObject();
+            postData.put("requests", requests);
+
+         String json = postData.toString();
+```
