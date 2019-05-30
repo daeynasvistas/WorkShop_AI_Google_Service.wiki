@@ -14,9 +14,32 @@ Resultado do onResponse do WIKI P3
 ```
 
 Para poder utilizar os LABEL em Portugues, podemos utilizar outro Serviço Cognitivo da Google cloud API.
-Ver mais aqui: [https://cloud.google.com/translate/ ](https://cloud.google.com/translate/ )
+## ENDPoint Serviço cognitivo Google cloud API
 
+```Java
+String requestURL = https://vision.googleapis.com/v1/images:annotate?key= + API_KEY;
+```
+Para mais informações sobre este ENDpoint: https://cloud.google.com/translate/ ](https://cloud.google.com/translate/ )
 
+Pretendemos enviar um JSON neste formato (conforme documentação)
+Ver mais aqui: [https://cloud.google.com/translate/docs/translating-text](https://cloud.google.com/translate/docs/translating-text)
+
+```JSON
+{
+  "data": {
+    "translations": [
+      {
+        "translatedText": "Hallo Welt",
+        "detectedSourceLanguage": "en"
+      },
+      {
+        "translatedText": "Mein Name ist Jeff",
+        "detectedSourceLanguage": "en"
+      }
+    ]
+  }
+}
+```
 
 ## translateTo
 ```Java
