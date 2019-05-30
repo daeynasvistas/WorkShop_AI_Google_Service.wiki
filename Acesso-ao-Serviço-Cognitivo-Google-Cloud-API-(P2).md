@@ -1,5 +1,3 @@
-# WorkShop Serviços Cognitivos - (@IPG)
-
 ## Acesso à internet
 ### AndroidManifest.xml (2)
 
