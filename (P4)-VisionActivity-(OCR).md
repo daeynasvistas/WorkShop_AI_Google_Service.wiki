@@ -16,6 +16,12 @@ mais info aqui: [https://cloud.google.com/vision/docs/features](https://cloud.go
 Na aplicação de exemplo, no intent da câmara, se o switch estiver TRUE, o seguinte método é executado
 ## Para enviar uma imagem e receber em resposta o texto (OCR)
 
+# Exemplo
+![street_sign_in_chinese_188219](https://user-images.githubusercontent.com/2634610/58637888-6ed6b100-82eb-11e9-880b-f8669ac9148c.jpg)
+
+![Screenshot_20190530-145823](https://user-images.githubusercontent.com/2634610/58638047-cb39d080-82eb-11e9-841b-49cbfea2138d.png)
+![Screenshot_20190530-145835](https://user-images.githubusercontent.com/2634610/58638049-cb39d080-82eb-11e9-9813-65a99ebaf7db.png)
+
 # ocrObjects(String base64Data)
 ```java
  private void ocrObjects(String base64Data) {
