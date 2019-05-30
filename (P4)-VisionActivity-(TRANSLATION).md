@@ -17,7 +17,7 @@ Para poder utilizar os LABEL em Portugues, podemos utilizar outro Serviço Cogni
 ## ENDPoint Serviço cognitivo Google cloud API
 
 ```Java
-String requestURL = https://vision.googleapis.com/v1/images:annotate?key= + API_KEY;
+String requestURL = https://translation.googleapis.com/language/translate/v2?key= + API_KEY;
 ```
 Para mais informações sobre este ENDpoint: https://cloud.google.com/translate/ ](https://cloud.google.com/translate/ )
 
