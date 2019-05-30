@@ -1,1 +1,79 @@
-Translate
+## Translate
+
+```Java
+public void translateTo(View view) throws JSONException {
+        String request = "https://translation.googleapis.com/language/translate/v2?key=Chave_API_KEY";
+        String[] queries = ((TextView)findViewById(R.id.textView))
+                .getText().toString().split("\n");
+
+        MultipartBody.Builder multipart = new MultipartBody.Builder()
+                .setType(MultipartBody.FORM);
+
+         /*{
+            'source': 'en',
+            'target': 'pt',
+            'q': 'Hello world',
+            'q': 'My name is Daniel',
+          }*/
+
+    //    multipart.addFormDataPart("source","en");
+        multipart.addFormDataPart("target","pt");
+        for(String query:queries) {
+            multipart.addFormDataPart("q",query);
+        }
+
+        RequestBody requestBody = multipart.build();
+
+        Request requestAPI = new Request.Builder()
+                .header("content-type", "application/json")
+                .url(request)
+                .post(requestBody)
+                .build();
+
+        OkHttpClient client = new OkHttpClient();
+        client.newCall(requestAPI).enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {e.printStackTrace();}
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                final String myReponse = response.body().string();// JSON da google API
+                VisionActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        // Access the translations array
+                            /*
+                            { "data": { "translations": [
+                                {
+                                    "translatedText": "...."
+                                },
+                                {
+                                    "translatedText": "...."
+                                },
+                                  ...
+                                ] } }*/
+                        try {
+                            JSONArray translations = new JSONObject(myReponse)
+                                    .getJSONObject("data")
+                                    .getJSONArray("translations");
+
+                              String result = "";
+                            for(int i=0;i<translations.length();i++) {
+                                result += translations.getJSONObject(i)
+                                        .getString("translatedText") + "\n";
+                            }
+
+                            ((TextView)findViewById(R.id.textView)).setText(result);  // mostra array Traduções
+
+                        }
+                        catch (Exception e) { e.printStackTrace();}
+                    }
+                });
+
+            //.-..... onResponse
+            }
+
+        });
+
+
+    }
+```
