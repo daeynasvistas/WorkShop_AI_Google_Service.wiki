@@ -1,11 +1,7 @@
 ## Translate
 Já dipomos da resposta do serviço cognitivo no textView. Mas todas as respostas são sempre em inglês. Não é possível receber LABEL em Português (ou configurar outra língua que a inglesa).
 
-Para poder utilizar os LABEL em Portugues, podemos utilizar outro Serviço Cognitivo da Google cloud API.
-
-Ver mais aqui: [https://cloud.google.com/translate/ ](https://cloud.google.com/translate/ )
-
-
+Resultado do onResponse do WIKI P3
 ```Java
  for (int i = 0; i < labels.length(); i++) {
       results = results +
@@ -16,6 +12,13 @@ Ver mais aqui: [https://cloud.google.com/translate/ ](https://cloud.google.com/t
 
 ((TextView) findViewById(R.id.textView)).setText(results);
 ```Java
+
+Para poder utilizar os LABEL em Portugues, podemos utilizar outro Serviço Cognitivo da Google cloud API.
+
+Ver mais aqui: [https://cloud.google.com/translate/ ](https://cloud.google.com/translate/ )
+
+
+
 
 ```Java
 public void translateTo(View view) throws JSONException {
