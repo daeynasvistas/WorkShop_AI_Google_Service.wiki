@@ -40,6 +40,21 @@ Ver mais aqui: [https://cloud.google.com/translate/docs/translating-text](https:
   }
 }
 ```
+no nosso caso:
+```JSON
+ {
+  'source': 'en',
+  'target': 'pt',
+  'q': 'Hello world',
+  'q': 'My name is Daniel',
+ }
+```
+Para enviar múltiplos "querys" (não é necessário, mas é possível)
+```Java
+MultipartBody.Builder multipart = new MultipartBody.Builder()
+       .setType(MultipartBody.FORM);
+```
+
 
 ## translateTo
 ```Java
