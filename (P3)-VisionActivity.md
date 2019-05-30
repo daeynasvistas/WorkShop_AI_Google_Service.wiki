@@ -210,6 +210,14 @@ Colocamos as respostas retiradas do JSON
 ### For...Loop completo
 
 ```Java
+  @Override
+                public void onResponse(Call call, Response response) throws IOException {
+                    if (response.isSuccessful()) {
+                        final String myReponse = response.body().string();
+                        VisionActivity.this.runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                try {
                                     JSONArray labels = new JSONObject(myReponse)
                                             .getJSONArray("responses")
                                             .getJSONObject(0)
@@ -240,4 +248,5 @@ Colocamos as respostas retiradas do JSON
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
 ```
