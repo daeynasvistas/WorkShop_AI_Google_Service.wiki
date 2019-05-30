@@ -207,7 +207,7 @@ Colocamos as respostas retiradas do JSON
  ((TextView) findViewById(R.id.textView)).setText(results);
 ```
 
-### For...Loop completo
+### Tratamento onResponse
 
 ```Java
   @Override
