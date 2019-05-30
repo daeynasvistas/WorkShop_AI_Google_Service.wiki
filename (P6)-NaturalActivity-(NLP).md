@@ -1,3 +1,19 @@
+## Utilizar implementation da google para aceder ao Serviço Cognitivo
+Neste exemplo, importamos as extensions e services da Google
+
+```Java
+import com.google.api.client.extensions.android.http.AndroidHttp;
+import com.google.api.client.extensions.android.json.AndroidJsonFactory;
+import com.google.api.services.language.v1.CloudNaturalLanguage;
+import com.google.api.services.language.v1.CloudNaturalLanguageRequestInitializer;
+import com.google.api.services.language.v1.model.AnnotateTextRequest;
+import com.google.api.services.language.v1.model.AnnotateTextResponse;
+import com.google.api.services.language.v1.model.Document;
+import com.google.api.services.language.v1.model.Entity;
+import com.google.api.services.language.v1.model.Features;
+import com.google.api.services.language.v1.model.Sentiment;
+```
+## Basta depois instanciar um "CloudNaturalLanguage" indicando a chave API 
 
 ```Java
 @Override
@@ -12,4 +28,58 @@ protected void onCreate(Bundle savedInstanceState) {
         .build();
 
 //(...)
+```
+
+## Documento a enviar
+```Java
+   document = new Document();
+   document.setType("PLAIN_TEXT");
+   document.setLanguage("pt-PT");
+```
+## Features pedidas
+```Java
+   features = new Features();
+   features.setExtractEntities(true);
+   features.setExtractSyntax(true);
+   features.setExtractDocumentSentiment(true);
+```
+
+###sendo a seguinte a mais evidente para  este exemplo
+```Java
+features.setExtractDocumentSentiment(true)
+```
+
+###Criar a request com documento e freatures pretendidas
+```Java
+ final AnnotateTextRequest request = new AnnotateTextRequest();
+ request.setDocument(document);
+ request.setFeatures(features);
+```
+
+Executar uma tarefa
+```Java
+            new AsyncTask<Object, Void, AnnotateTextResponse>() {
+                @Override
+                protected AnnotateTextResponse doInBackground(Object... params) {
+                    AnnotateTextResponse response = null;
+                    try {
+                        response = naturalLanguageService.documents().annotateText(request).execute();
+
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                    return response;
+                }
+
+                @Override
+                protected void onPostExecute(AnnotateTextResponse response) {
+                    super.onPostExecute(response);
+                    if (response != null) {
+                        Sentiment sent = response.getDocumentSentiment();
+                        entityList.addAll(response.getEntities());
+                        entityListAdapter.notifyDataSetChanged();
+                        sentiment.setText("Score : " + sent.getScore() + " Magnitude : " + sent.getMagnitude());
+                    }
+                }
+            }.execute();
 ```
