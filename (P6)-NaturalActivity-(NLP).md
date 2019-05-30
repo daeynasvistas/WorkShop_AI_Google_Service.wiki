@@ -97,3 +97,6 @@ if (response != null) {
                 }
             }.execute();
 ```
+
+# Exemplo
+![Screenshot_20190530-173328](https://user-images.githubusercontent.com/2634610/58648417-8caf1080-8301-11e9-8566-ea96996d9446.png)
