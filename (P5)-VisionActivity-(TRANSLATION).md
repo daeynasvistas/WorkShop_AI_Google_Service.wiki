@@ -127,3 +127,6 @@ public void translateTo(View view) throws JSONException {
 
     }
 ```
+
+# Exemplo
+![Screenshot_20190530-140724](https://user-images.githubusercontent.com/2634610/58638166-0d631200-82ec-11e9-9b9b-f652b7998221.png)
