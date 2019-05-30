@@ -26,13 +26,14 @@ Ver mais aqui: [https://cloud.google.com/translate/docs/translating-text](https:
 
 ```JSON
 {
-  'q': 'So let us begin anew--remembering on both sides that civility is not a
+  "q": "So let us begin anew--remembering on both sides that civility is not a
         sign of weakness, and sincerity is always subject to proof. Let us never
         negotiate out of fear. But let us never fear to negotiate.',
-  'target': 'de',
+  "target": "de",
 }
 ```
-no nosso caso:
+
+### no nosso caso:
 ```JSON
  {
   "source": "en",
