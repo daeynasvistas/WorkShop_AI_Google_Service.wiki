@@ -111,4 +111,5 @@ public void translateTo(View view) throws JSONException {
 ```
 
 # Exemplo
-![Screenshot_20190530-140724](https://user-images.githubusercontent.com/2634610/58638166-0d631200-82ec-11e9-9b9b-f652b7998221.png)
+![Screenshot_20190530-145823](https://user-images.githubusercontent.com/2634610/58638047-cb39d080-82eb-11e9-841b-49cbfea2138d.png)
+![Screenshot_20190530-145835](https://user-images.githubusercontent.com/2634610/58638049-cb39d080-82eb-11e9-9813-65a99ebaf7db.png)
